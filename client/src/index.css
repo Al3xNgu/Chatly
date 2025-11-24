@@ -1,0 +1,409 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Chatly message styles */
+
+.message-row {
+  display: flex;
+  margin-bottom: 0.35rem;
+}
+
+.message-row.own {
+  justify-content: flex-end;
+  /* your messages on the right */
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 0.45rem 0.75rem;
+  border-radius: 12px;
+  background: #1f2933;
+  /* dark bubble */
+  color: #f9fafb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.message-row.own .message-bubble {
+  background: #2563eb;
+  /* blue for your messages */
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  opacity: 0.8;
+  margin-bottom: 0.2rem;
+}
+
+.message-username {
+  font-weight: 600;
+}
+
+.message-time {
+  white-space: nowrap;
+}
+
+.message-text {
+  font-size: 0.9rem;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 500;
+}
+
+/* Modal box */
+.modal-box {
+  background: #1f2933;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+  color: #f3f4f6;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Buttons row */
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+/* Cancel button */
+.cancel-btn {
+  padding: 0.5rem 1rem;
+  background: #374151;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #4b5563;
+}
+
+/* Confirm logout button */
+.confirm-btn {
+  padding: 0.5rem 1rem;
+  background: #dc2626;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.confirm-btn:hover {
+  background: #b91c1c;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top left, #5865f2 0, #1a1b29 40%, #050816 80%);
+  color: #f9fafb;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* top-left logo */
+
+.login-logo {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+}
+
+.login-logo-icon {
+  font-size: 1.7rem;
+}
+
+.login-logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* main card */
+
+.login-card {
+  background: #313338;
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  gap: 2rem;
+  width: 900px;
+  max-width: 95%;
+  margin: 0 auto;
+  /* center horizontally in its parent */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+
+.login-left,
+.login-right {
+  flex: 1;
+}
+
+/* left side */
+
+.login-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.8rem;
+}
+
+.login-subtitle {
+  margin: 0 0 1.5rem 0;
+  font-size: 0.95rem;
+  color: #b5bac1;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #b5bac1;
+  gap: 0.3rem;
+}
+
+.login-input {
+  background: #1e1f22;
+  border-radius: 4px;
+  border: 1px solid #1e1f22;
+  padding: 0.6rem 0.7rem;
+  color: #f9fafb;
+  font-size: 0.95rem;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #5865f2;
+}
+
+.login-button {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 4px;
+  border: none;
+  background: #5865f2;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #4752c4;
+}
+
+.login-error {
+  font-size: 0.85rem;
+  color: #fca5a5;
+}
+
+/* small text */
+
+.login-register {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #b5bac1;
+}
+
+.login-register-link {
+  color: #00a8fc;
+  text-decoration: none;
+}
+
+.login-register-link:hover {
+  text-decoration: underline;
+}
+
+/* right side "info" card */
+
+.login-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-right-card {
+  background: #2b2d31;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #e5e7eb;
+}
+
+.login-right-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  color: #5865f2;
+}
+
+.login-right-card h3 {
+  margin: 0 0 0.4rem 0;
+}
+
+.login-right-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #b5bac1;
+}
+
+/* responsive tweaks */
+
+@media (max-width: 720px) {
+  .login-card {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 70rem),
+(max-aspect-ratio: 4/3) {
+  .login-logo {
+    display: none;
+  }
+}
+
+.register-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle at top left, #5865f2 0, #1a1b29 40%, #050816 80%);
+  color: #f9fafb;
+}
+
+.register-card {
+  background: #313338;
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  width: 480px;
+  max-width: 95%;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.register-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* small text at bottom */
+.register-login {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #b5bac1;
+  text-align: center;
+}
+
+.register-login-link {
+  color: #00a8fc;
+  text-decoration: none;
+}
+
+.register-login-link:hover {
+  text-decoration: underline;
+}
